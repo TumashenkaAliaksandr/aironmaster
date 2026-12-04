@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+from email.policy import default
 from pathlib import Path
 from decouple import config
 
@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'webapp',
+    'telegram_bot',
     'django_summernote',
 ]
 
@@ -121,7 +122,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / "webapp" / "webapp/static"]
+STATICFILES_DIRS = [BASE_DIR / "webapp" / "static"]
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -141,5 +142,11 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')    # Пароль или app password
-print(f"EMAIL_HOST_USER: '{EMAIL_HOST_USER}'")
-print(f"EMAIL_HOST_PASSWORD: '{EMAIL_HOST_PASSWORD}'")
+TELEGRAM_BOT_TOKEN = config('TELEGRAM_BOT_TOKEN', default='')
+TELEGRAM_ADMIN_ID = config("TELEGRAM_ADMIN_ID", default=0, cast=int)
+REQUEST_EMAIL = config(
+    "REQUEST_EMAIL",
+    default="info.aironmaster@yandex.by",
+)
+# print(f"EMAIL_HOST_USER: '{EMAIL_HOST_USER}'")
+# print(f"EMAIL_HOST_PASSWORD: '{EMAIL_HOST_PASSWORD}'")
