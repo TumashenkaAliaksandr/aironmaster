@@ -1,12 +1,10 @@
-
 from aiogram import Bot, Dispatcher
 from aiogram.types import BotCommand
 from aiogram.fsm.storage.memory import MemoryStorage
-
 from django.conf import settings
-
 from telegram_bot.handlers.start import router as start_router
 from telegram_bot.handlers.request import router as request_router
+from telegram_bot.handlers.tenders import router as tenders_router
 
 
 async def start_bot():
@@ -24,8 +22,13 @@ async def start_bot():
 
     dp = Dispatcher(storage=MemoryStorage())
 
-    # Сначала обработчик заявок, затем остальные команды и меню.
+    # Обработчик заявок — сохраняем существующий функционал.
     dp.include_router(request_router)
+
+    # Административный раздел управления тендерами.
+    dp.include_router(tenders_router)
+
+    # Главное меню, каталог, поиск изделий, услуги и контакты.
     dp.include_router(start_router)
 
     await bot.set_my_commands([
@@ -44,6 +47,10 @@ async def start_bot():
         BotCommand(
             command="help",
             description="Помощь",
+        ),
+        BotCommand(
+            command="tenders",
+            description="Управление тендерами",
         ),
     ])
 

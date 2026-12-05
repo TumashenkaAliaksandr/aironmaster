@@ -1,0 +1,961 @@
+[
+{
+  "model": "telegram_bot.tendersearchquery",
+  "pk": 1,
+  "fields": {
+    "title": "Лазерная резка",
+    "broad_keywords": "",
+    "keywords": "лазерный станок\nлистового металла\nраскрой\nраскройный комплекс\nлазерная резка",
+    "exact_keywords": "",
+    "is_active": true,
+    "created_at": "2026-12-04T16:13:31.474Z",
+    "updated_at": "2026-12-04T16:13:31.474Z"
+  }
+},
+{
+  "model": "telegram_bot.tendersearchquery",
+  "pk": 2,
+  "fields": {
+    "title": "Металлообработка",
+    "broad_keywords": "",
+    "keywords": "металл\nметаллоконструкции\nметаллопрофиль\nизготовление деталей\nшнек",
+    "exact_keywords": "",
+    "is_active": true,
+    "created_at": "2026-12-04T16:14:10.563Z",
+    "updated_at": "2026-12-04T16:14:10.563Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 1,
+  "fields": {
+    "country": "BY",
+    "name": "Минск",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:38.246Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 2,
+  "fields": {
+    "country": "BY",
+    "name": "Брестская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:38.246Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 3,
+  "fields": {
+    "country": "BY",
+    "name": "Витебская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:38.247Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 4,
+  "fields": {
+    "country": "BY",
+    "name": "Гомельская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:38.247Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 5,
+  "fields": {
+    "country": "BY",
+    "name": "Гродненская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:38.247Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 6,
+  "fields": {
+    "country": "BY",
+    "name": "Минская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:38.247Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 7,
+  "fields": {
+    "country": "BY",
+    "name": "Могилёвская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:38.247Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 8,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Адыгея",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 9,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Алтай",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 10,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Башкортостан",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 11,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Бурятия",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 12,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Дагестан",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 13,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Ингушетия",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 14,
+  "fields": {
+    "country": "RU",
+    "name": "Кабардино-Балкарская Республика",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 15,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Калмыкия",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 16,
+  "fields": {
+    "country": "RU",
+    "name": "Карачаево-Черкесская Республика",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 17,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Карелия",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 18,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Коми",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 19,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Марий Эл",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 20,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Мордовия",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 21,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Саха (Якутия)",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 22,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Северная Осетия — Алания",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 23,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Татарстан",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 24,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Тыва",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 25,
+  "fields": {
+    "country": "RU",
+    "name": "Удмуртская Республика",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 26,
+  "fields": {
+    "country": "RU",
+    "name": "Республика Хакасия",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 27,
+  "fields": {
+    "country": "RU",
+    "name": "Чеченская Республика",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 28,
+  "fields": {
+    "country": "RU",
+    "name": "Чувашская Республика",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 29,
+  "fields": {
+    "country": "RU",
+    "name": "Алтайский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 30,
+  "fields": {
+    "country": "RU",
+    "name": "Забайкальский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 31,
+  "fields": {
+    "country": "RU",
+    "name": "Камчатский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 32,
+  "fields": {
+    "country": "RU",
+    "name": "Краснодарский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 33,
+  "fields": {
+    "country": "RU",
+    "name": "Красноярский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 34,
+  "fields": {
+    "country": "RU",
+    "name": "Пермский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 35,
+  "fields": {
+    "country": "RU",
+    "name": "Приморский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 36,
+  "fields": {
+    "country": "RU",
+    "name": "Ставропольский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 37,
+  "fields": {
+    "country": "RU",
+    "name": "Хабаровский край",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 38,
+  "fields": {
+    "country": "RU",
+    "name": "Амурская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 39,
+  "fields": {
+    "country": "RU",
+    "name": "Архангельская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 40,
+  "fields": {
+    "country": "RU",
+    "name": "Астраханская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 41,
+  "fields": {
+    "country": "RU",
+    "name": "Белгородская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.141Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 42,
+  "fields": {
+    "country": "RU",
+    "name": "Брянская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 43,
+  "fields": {
+    "country": "RU",
+    "name": "Владимирская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 44,
+  "fields": {
+    "country": "RU",
+    "name": "Волгоградская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 45,
+  "fields": {
+    "country": "RU",
+    "name": "Вологодская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 46,
+  "fields": {
+    "country": "RU",
+    "name": "Воронежская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 47,
+  "fields": {
+    "country": "RU",
+    "name": "Ивановская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 48,
+  "fields": {
+    "country": "RU",
+    "name": "Иркутская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 49,
+  "fields": {
+    "country": "RU",
+    "name": "Калининградская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 50,
+  "fields": {
+    "country": "RU",
+    "name": "Калужская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 51,
+  "fields": {
+    "country": "RU",
+    "name": "Кемеровская область — Кузбасс",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 52,
+  "fields": {
+    "country": "RU",
+    "name": "Кировская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 53,
+  "fields": {
+    "country": "RU",
+    "name": "Костромская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 54,
+  "fields": {
+    "country": "RU",
+    "name": "Курганская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 55,
+  "fields": {
+    "country": "RU",
+    "name": "Курская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 56,
+  "fields": {
+    "country": "RU",
+    "name": "Ленинградская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 57,
+  "fields": {
+    "country": "RU",
+    "name": "Липецкая область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 58,
+  "fields": {
+    "country": "RU",
+    "name": "Магаданская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 59,
+  "fields": {
+    "country": "RU",
+    "name": "Московская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 60,
+  "fields": {
+    "country": "RU",
+    "name": "Мурманская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 61,
+  "fields": {
+    "country": "RU",
+    "name": "Нижегородская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 62,
+  "fields": {
+    "country": "RU",
+    "name": "Новгородская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 63,
+  "fields": {
+    "country": "RU",
+    "name": "Новосибирская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 64,
+  "fields": {
+    "country": "RU",
+    "name": "Омская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 65,
+  "fields": {
+    "country": "RU",
+    "name": "Оренбургская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 66,
+  "fields": {
+    "country": "RU",
+    "name": "Орловская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 67,
+  "fields": {
+    "country": "RU",
+    "name": "Пензенская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 68,
+  "fields": {
+    "country": "RU",
+    "name": "Псковская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 69,
+  "fields": {
+    "country": "RU",
+    "name": "Ростовская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 70,
+  "fields": {
+    "country": "RU",
+    "name": "Рязанская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 71,
+  "fields": {
+    "country": "RU",
+    "name": "Самарская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 72,
+  "fields": {
+    "country": "RU",
+    "name": "Саратовская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 73,
+  "fields": {
+    "country": "RU",
+    "name": "Сахалинская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 74,
+  "fields": {
+    "country": "RU",
+    "name": "Свердловская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 75,
+  "fields": {
+    "country": "RU",
+    "name": "Смоленская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 76,
+  "fields": {
+    "country": "RU",
+    "name": "Тамбовская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 77,
+  "fields": {
+    "country": "RU",
+    "name": "Тверская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 78,
+  "fields": {
+    "country": "RU",
+    "name": "Томская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 79,
+  "fields": {
+    "country": "RU",
+    "name": "Тульская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 80,
+  "fields": {
+    "country": "RU",
+    "name": "Тюменская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 81,
+  "fields": {
+    "country": "RU",
+    "name": "Ульяновская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 82,
+  "fields": {
+    "country": "RU",
+    "name": "Челябинская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 83,
+  "fields": {
+    "country": "RU",
+    "name": "Ярославская область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 84,
+  "fields": {
+    "country": "RU",
+    "name": "Москва",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 85,
+  "fields": {
+    "country": "RU",
+    "name": "Санкт-Петербург",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 86,
+  "fields": {
+    "country": "RU",
+    "name": "Еврейская автономная область",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 87,
+  "fields": {
+    "country": "RU",
+    "name": "Ненецкий автономный округ",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 88,
+  "fields": {
+    "country": "RU",
+    "name": "Ханты-Мансийский автономный округ — Югра",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 89,
+  "fields": {
+    "country": "RU",
+    "name": "Чукотский автономный округ",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tenderregion",
+  "pk": 90,
+  "fields": {
+    "country": "RU",
+    "name": "Ямало-Ненецкий автономный округ",
+    "is_active": true,
+    "created_at": "2026-12-04T16:24:52.142Z"
+  }
+},
+{
+  "model": "telegram_bot.tendersource",
+  "pk": 1,
+  "fields": {
+    "code": "goszakupki",
+    "name": "goszakupki.by",
+    "base_url": "https://goszakupki.by",
+    "is_active": true,
+    "created_at": "2026-12-04T18:37:26.459Z"
+  }
+},
+{
+  "model": "telegram_bot.tendersource",
+  "pk": 2,
+  "fields": {
+    "code": "icetrade",
+    "name": "icetrade.by",
+    "base_url": "https://icetrade.by",
+    "is_active": true,
+    "created_at": "2026-12-04T18:37:26.976Z"
+  }
+},
+{
+  "model": "telegram_bot.tendersource",
+  "pk": 3,
+  "fields": {
+    "code": "gias",
+    "name": "ГИАС (gias.by)",
+    "base_url": "https://gias.by",
+    "is_active": true,
+    "created_at": "2026-12-04T18:37:27.594Z"
+  }
+}
+]
