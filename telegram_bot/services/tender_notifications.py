@@ -1,3 +1,4 @@
+
 from html import escape
 
 from aiogram import Bot
@@ -10,31 +11,121 @@ from telegram_bot.models import Tender
 
 def format_tender_notification(tender):
     lines = [
-        "<b>🆕 Новая закупка</b>",
+        "<b>🆕 НОВАЯ ЗАКУПКА</b>",
         "",
         f"<b>{escape(tender.title or 'Без названия')}</b>",
     ]
 
+    # Процедура
+    procedure_parts = []
+
+    if tender.procedure_type:
+        procedure_parts.append(tender.procedure_type)
+
+    if tender.procedure_number:
+        procedure_parts.append(
+            f"№ {tender.procedure_number}"
+        )
+
+    if procedure_parts:
+        lines.extend([
+            "",
+            "<b>📋 Процедура</b>",
+            escape(" — ".join(procedure_parts)),
+        ])
+
+    # Заказчик
+    customer_lines = []
+
     if tender.buyer:
-        lines.append(f"<b>Заказчик:</b> {escape(tender.buyer)}")
+        customer_lines.append(
+            f"<b>Заказчик:</b> {escape(tender.buyer)}"
+        )
+
+    if tender.customer_unp:
+        customer_id_label = (
+            "ИНН"
+            if tender.region and tender.region.country == "RU"
+            else "УНП"
+        )
+        customer_lines.append(
+            f"<b>{customer_id_label}:</b> {escape(tender.customer_unp)}"
+        )
+
+    if tender.customer_address:
+        customer_lines.append(
+            f"<b>Адрес заказчика:</b> "
+            f"{escape(tender.customer_address)}"
+        )
+
+    if customer_lines:
+        lines.extend([
+            "",
+            "<b>🏢 Заказчик</b>",
+            *customer_lines,
+        ])
+
+    # Поставка и регион
+    delivery_lines = []
 
     if tender.region:
-        lines.append(f"<b>Регион:</b> {escape(tender.region.name)}")
-
-    if tender.price is not None:
-        price = escape(format(tender.price, "f"))
-        currency = escape(tender.currency or "")
-        lines.append(f"<b>Цена:</b> {price} {currency}".strip())
-
-    if tender.deadline:
-        deadline = timezone.localtime(tender.deadline).strftime(
-            "%d.%m.%Y %H:%M"
+        delivery_lines.append(
+            f"<b>Регион:</b> {escape(tender.region.name)}"
         )
-        lines.append(f"<b>Окончание приёма:</b> {escape(deadline)}")
 
+    if tender.delivery_place:
+        delivery_lines.append(
+            f"<b>Место поставки:</b> "
+            f"{escape(tender.delivery_place)}"
+        )
+
+    if delivery_lines:
+        lines.extend([
+            "",
+            "<b>📍 Поставка</b>",
+            *delivery_lines,
+        ])
+
+    # Финансовые условия
+    if tender.price is not None:
+        price = format(tender.price, ",.2f")
+        price = price.replace(",", " ")
+
+        currency = escape(tender.currency or "")
+
+        lines.extend([
+            "",
+            "<b>💰 Финансовые условия</b>",
+            f"<b>Начальная цена:</b> {escape(price)} {currency}".strip(),
+        ])
+
+    # Срок окончания
+    if tender.deadline:
+        deadline = timezone.localtime(
+            tender.deadline
+        ).strftime("%d.%m.%Y %H:%M")
+
+        lines.append(
+            f"<b>Окончание приёма:</b> {escape(deadline)}"
+        )
+
+    # Классификация
+    if tender.okrb:
+        lines.extend([
+            "",
+            "<b>📑 Классификация</b>",
+            f"<b>Код ОКРБ:</b> {escape(tender.okrb)}",
+        ])
+
+    # Источник
     if tender.source:
-        lines.append(f"<b>Источник:</b> {escape(tender.source.name)}")
+        lines.extend([
+            "",
+            "<b>Источник:</b> "
+            f"{escape(tender.source.name)}",
+        ])
 
+    # Описание
     if tender.description:
         description = str(tender.description).strip()
 
@@ -43,14 +134,29 @@ def format_tender_notification(tender):
 
         lines.extend([
             "",
-            "<b>Дополнительно:</b>",
+            "<b>📝 Дополнительная информация</b>",
             escape(description),
         ])
 
+    # Ссылки
+    links = []
+
     if tender.url:
+        links.append(
+            f'<a href="{escape(tender.url, quote=True)}">'
+            "Открыть первоисточник</a>"
+        )
+
+    if tender.aggregator_url:
+        links.append(
+            f'<a href="{escape(tender.aggregator_url, quote=True)}">'
+            "Открыть карточку AI-TENDER</a>"
+        )
+
+    if links:
         lines.extend([
             "",
-            f'<a href="{escape(tender.url, quote=True)}">Открыть закупку</a>',
+            *links,
         ])
 
     return "\n".join(lines)
@@ -104,9 +210,15 @@ async def send_pending_tender_notifications():
     try:
         for tender in tenders:
             try:
+                message = format_tender_notification(tender)
+
+                # Защита от превышения лимита Telegram.
+                if len(message) > 4000:
+                    message = message[:3990] + "…"
+
                 await bot.send_message(
                     chat_id=settings.TELEGRAM_ADMIN_ID,
-                    text=format_tender_notification(tender),
+                    text=message,
                     parse_mode="HTML",
                     disable_web_page_preview=True,
                 )

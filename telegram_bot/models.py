@@ -228,6 +228,48 @@ class Tender(models.Model):
         max_length=500,
         blank=True,
     )
+
+    customer_unp = models.CharField(
+        "УНП заказчика",
+        max_length=20,
+        blank=True,
+        default="",
+    )
+    customer_address = models.TextField(
+        "Адрес заказчика",
+        blank=True,
+        default="",
+    )
+    delivery_place = models.TextField(
+        "Место поставки",
+        blank=True,
+        default="",
+    )
+    okrb = models.CharField(
+        "Код ОКРБ",
+        max_length=50,
+        blank=True,
+        default="",
+    )
+    procedure_type = models.CharField(
+        "Тип процедуры",
+        max_length=200,
+        blank=True,
+        default="",
+    )
+    procedure_number = models.CharField(
+        "Номер процедуры",
+        max_length=100,
+        blank=True,
+        default="",
+    )
+    aggregator_url = models.URLField(
+        "Ссылка на карточку AI-TENDER",
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
     region = models.ForeignKey(
         TenderRegion,
         on_delete=models.SET_NULL,

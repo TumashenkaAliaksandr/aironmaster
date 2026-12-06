@@ -77,13 +77,18 @@ def get_contacts_data():
 
 @router.message(CommandStart())
 async def start_handler(message: Message):
+    user_is_admin = bool(
+        settings.TELEGRAM_ADMIN_ID
+        and message.from_user.id == int(settings.TELEGRAM_ADMIN_ID)
+    )
+
     await message.answer(
         f"Здравствуйте, {message.from_user.first_name}!\n\n"
         "Добро пожаловать в Aironmaster! 🤖\n\n"
         "Здесь вы можете посмотреть наши изделия и услуги, "
         "узнать контакты или отправить заявку.\n\n"
         "Выберите нужный раздел:",
-        reply_markup=get_main_keyboard(),
+        reply_markup=get_main_keyboard(is_admin=user_is_admin),
     )
 
 
@@ -95,6 +100,10 @@ async def help_handler(message: Message):
         "/search название — поиск изделий и услуг\n"
         "/services — наши услуги\n"
         "/help — помощь\n\n"
+        "/tenders — управление тендерами (администратор)\n"
+        "/tenders_on — включить автопоиск\n"
+        "/tenders_off — выключить автопоиск\n"
+        "/tenders_status — статус автопоиска\n"
         "Также используйте кнопки меню."
     )
 

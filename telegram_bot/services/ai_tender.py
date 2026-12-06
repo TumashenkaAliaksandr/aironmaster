@@ -114,6 +114,54 @@ def search_tenders(keyword):
             break
 
 
+def get_tender_details(item):
+    """
+    Получает полную карточку закупки через API AI-TENDER.
+    Объединяет подробности с результатом поиска.
+    """
+
+    tender_id = item.get("id")
+
+    if not tender_id:
+        return item
+
+    response = api_get(
+        "tender.php",
+        {"id": tender_id},
+    )
+
+    details = response.get("tender")
+
+    if not isinstance(details, dict):
+        raise RuntimeError(
+            f"AI-TENDER не вернул подробную карточку: {tender_id}"
+        )
+
+    merged = dict(item)
+
+    for key, value in details.items():
+        if isinstance(value, dict):
+            existing = merged.get(key)
+
+            if isinstance(existing, dict):
+                merged[key] = {
+                    **existing,
+                    **{
+                        nested_key: nested_value
+                        for nested_key, nested_value in value.items()
+                        if nested_value not in (None, "")
+                    },
+                }
+            else:
+                merged[key] = value
+
+        elif value not in (None, ""):
+            merged[key] = value
+
+    return merged
+
+
+
 # ============================================================
 # НОРМАЛИЗАЦИЯ И ПРОВЕРКА КЛЮЧЕВЫХ СЛОВ
 # ============================================================
@@ -408,57 +456,20 @@ def parse_customer_data(customer):
     return name.strip(" ,;"), address, unp
 
 
+
 def make_description(
     item,
     customer_address="",
     customer_unp="",
 ):
-    """Собирает дополнительные сведения о закупке."""
-
-    parts = []
+    """Возвращает только исходное описание закупки."""
 
     original_description = item.get("description")
-    delivery_place = item.get("delivery_place")
-    okrb = item.get("okrb")
 
-    procedure = item.get("procedure") or {}
-    customer = item.get("customer") or {}
+    if not original_description:
+        return ""
 
-    if not customer_address:
-        customer_address = (
-            customer.get("address")
-            or customer.get("location")
-            or ""
-        )
-
-    if not customer_unp:
-        customer_unp = customer.get("unp") or ""
-
-    if original_description:
-        parts.append(str(original_description).strip())
-
-    if customer_address:
-        parts.append(f"Адрес заказчика: {customer_address}")
-
-    if customer_unp:
-        parts.append(f"УНП заказчика: {customer_unp}")
-
-    if delivery_place:
-        parts.append(f"Место поставки: {delivery_place}")
-
-    if okrb:
-        parts.append(f"Код ОКРБ: {okrb}")
-
-    procedure_type = procedure.get("type")
-    procedure_number = procedure.get("number")
-
-    if procedure_type:
-        parts.append(f"Тип процедуры: {procedure_type}")
-
-    if procedure_number:
-        parts.append(f"Номер процедуры: {procedure_number}")
-
-    return "\n\n".join(parts)
+    return str(original_description).strip()
 
 # ============================================================
 # ИДЕНТИФИКАЦИЯ И ДЕДУПЛИКАЦИЯ
@@ -492,6 +503,7 @@ def get_tender_identity(item):
 # СОХРАНЕНИЕ ЗАКУПКИ
 # ============================================================
 
+
 def save_tender(item, search_query):
     """Сохраняет закупку и связывает её с направлением поиска."""
 
@@ -505,11 +517,9 @@ def save_tender(item, search_query):
         title = title[:1000]
 
     source_data = item.get("source") or {}
-    source_url = source_data.get("url")
 
-    # Сохраняем прямую ссылку на площадку,
-    # а не ссылку на страницу агрегатора.
-    tender_url = source_url or item.get("url")
+    # Прямая ссылка на площадку-первоисточник.
+    tender_url = source_data.get("url") or ""
 
     if tender_url:
         tender_url = str(tender_url).strip()
@@ -517,14 +527,19 @@ def save_tender(item, search_query):
     if tender_url and len(tender_url) > 1000:
         tender_url = None
 
+    # Ссылка на карточку AI-TENDER.
+    aggregator_url = str(item.get("url") or "").strip()
+
+    if len(aggregator_url) > 1000:
+        aggregator_url = ""
+
     external_id = str(tender_id) if tender_id else None
 
-    # Без внешнего ID и URL невозможно надёжно
-    # идентифицировать закупку и защитить базу от дублей.
     if not external_id and not tender_url:
         return "skipped"
 
     customer = item.get("customer") or {}
+
     buyer, customer_address, customer_unp = parse_customer_data(
         customer
     )
@@ -537,6 +552,7 @@ def save_tender(item, search_query):
 
     deadline_data = item.get("deadline") or {}
     price_data = item.get("price") or {}
+    procedure = item.get("procedure") or {}
 
     deadline = parse_datetime(
         deadline_data.get("date"),
@@ -555,6 +571,30 @@ def save_tender(item, search_query):
         customer_address=customer_address,
         customer_unp=customer_unp,
     )
+
+    tender_fields = {
+        "title": title,
+        "buyer": buyer,
+        "region": region,
+        "description": description,
+        "price": price,
+        "currency": currency,
+        "deadline": deadline,
+        "published_at": published_at,
+        "customer_unp": customer_unp,
+        "customer_address": customer_address,
+        "delivery_place": str(
+            item.get("delivery_place") or ""
+        ).strip(),
+        "okrb": str(item.get("okrb") or "").strip()[:50],
+        "procedure_type": str(
+            procedure.get("type") or ""
+        ).strip()[:200],
+        "procedure_number": str(
+            procedure.get("number") or ""
+        ).strip()[:100],
+        "aggregator_url": aggregator_url,
+    }
 
     source = get_source(item)
 
@@ -580,31 +620,22 @@ def save_tender(item, search_query):
 
         if created:
             try:
-                # Вложенная транзакция нужна, чтобы после
-                # IntegrityError можно было безопасно
-                # продолжить работу во внешней транзакции.
                 with transaction.atomic():
                     tender = Tender.objects.create(
                         source=source,
                         external_id=external_id,
-                        url=tender_url,
-                        title=title,
-                        buyer=buyer,
-                        region=region,
-                        description=description,
-                        price=price,
-                        currency=currency,
-                        deadline=deadline,
-                        published_at=published_at,
+                        url=tender_url or None,
+                        **tender_fields,
                     )
 
             except IntegrityError:
-                tender = Tender.objects.filter(
-                    Q(
+                tender = None
+
+                if external_id:
+                    tender = Tender.objects.filter(
                         source=source,
                         external_id=external_id,
-                    ) if external_id else Q(pk__isnull=True)
-                ).first()
+                    ).first()
 
                 if tender is None and tender_url:
                     tender = Tender.objects.filter(
@@ -616,29 +647,76 @@ def save_tender(item, search_query):
 
                 created = False
 
-        else:
-            tender.title = title
-            tender.buyer = buyer
-            tender.region = region
-            tender.description = description
-            tender.price = price
-            tender.currency = currency
-            tender.deadline = deadline
-            tender.published_at = published_at
 
-            tender.save(
-                update_fields=[
-                    "title",
-                    "buyer",
-                    "region",
-                    "description",
-                    "price",
-                    "currency",
-                    "deadline",
-                    "published_at",
-                    "updated_at",
-                ]
-            )
+
+        else:
+
+            # Не затираем ранее полученные данные пустыми значениями.
+
+            fields_to_update = []
+
+            preserve_if_empty = {
+
+                "buyer",
+
+                "customer_unp",
+
+                "customer_address",
+
+                "delivery_place",
+
+                "okrb",
+
+                "procedure_type",
+
+                "procedure_number",
+
+                "aggregator_url",
+
+                "description",
+
+            }
+
+            for field, value in tender_fields.items():
+
+                current_value = getattr(tender, field)
+
+                if (
+
+                        field in preserve_if_empty
+
+                        and (
+
+                        value is None
+
+                        or value == ""
+
+                        or value == {}
+
+                )
+
+                        and current_value
+
+                ):
+                    continue
+
+                if current_value != value:
+                    setattr(tender, field, value)
+
+                    fields_to_update.append(field)
+
+            if fields_to_update:
+                tender.save(
+
+                    update_fields=[
+
+                        *fields_to_update,
+
+                        "updated_at",
+
+                    ]
+
+                )
 
         if search_query:
             tender.search_queries.add(search_query)
@@ -699,6 +777,10 @@ def scan_active_tenders():
 
     errors = []
 
+    # Кеш подробных карточек.
+    # Каждая закупка запрашивается через API только один раз за запуск.
+    details_cache = {}
+
     # Хранит уникальные закупки, найденные за весь запуск.
     seen_tenders = set()
 
@@ -757,8 +839,26 @@ def scan_active_tenders():
         # к уже существующей записи добавится новая связь.
         for identity, item in query_items.items():
             try:
+                # Получаем подробную карточку только один раз
+                # за весь запуск сканера.
+                if identity not in details_cache:
+                    try:
+                        details_cache[identity] = get_tender_details(item)
+
+                    except Exception as exc:
+                        # Если подробная карточка недоступна,
+                        # сохраняем закупку по данным поиска.
+                        details_cache[identity] = item
+
+                        errors.append(
+                            f"Не удалось получить подробности закупки "
+                            f"'{item.get('title', '')}': {exc}"
+                        )
+
+                detailed_item = details_cache[identity]
+
                 result = save_tender(
-                    item,
+                    detailed_item,
                     search_query,
                 )
 
