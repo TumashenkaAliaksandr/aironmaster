@@ -114,11 +114,9 @@ class TenderSearchQuery(models.Model):
 
 class TenderRegion(models.Model):
     COUNTRY_BELARUS = "BY"
-    COUNTRY_RUSSIA = "RU"
 
     COUNTRY_CHOICES = [
         (COUNTRY_BELARUS, "Беларусь"),
-        (COUNTRY_RUSSIA, "Россия"),
     ]
 
     country = models.CharField(

@@ -43,13 +43,8 @@ def format_tender_notification(tender):
         )
 
     if tender.customer_unp:
-        customer_id_label = (
-            "ИНН"
-            if tender.region and tender.region.country == "RU"
-            else "УНП"
-        )
         customer_lines.append(
-            f"<b>{customer_id_label}:</b> {escape(tender.customer_unp)}"
+            f"<b>?:</b> {escape(tender.customer_unp)}"
         )
 
     if tender.customer_address:

@@ -24,8 +24,6 @@ from telegram_bot.models import (
 )
 from telegram_bot.services.tender_regions import seed_regions
 from telegram_bot.services.ai_tender import scan_active_tenders
-from telegram_bot.services.gosplan import scan_russian_tenders as scan_gosplan
-from telegram_bot.services.tenderguru import scan_russian_tenders as scan_tenderguru
 
 
 router = Router()
@@ -49,12 +47,10 @@ TENDER_STATUS_FILTERS = {
 COUNTRY_FILTERS = {
     "all": "🌍 Все страны",
     "BY": "🇧🇾 Беларусь",
-    "RU": "🇷🇺 Россия",
 }
 
 COUNTRY_NAMES = {
     "BY": "🇧🇾 Беларусь",
-    "RU": "🇷🇺 Россия",
 }
 
 # Не допускаем одновременного запуска нескольких ручных сканирований.
@@ -71,7 +67,6 @@ def run_manual_tender_scan(country):
     Запускает сборщики только выбранной страны.
 
     BY — только AI-TENDER.
-    RU — только GosPlan и TenderGuru.
     """
 
     statistics = {
@@ -88,12 +83,6 @@ def run_manual_tender_scan(country):
     if country == "BY":
         collectors = [
             ("AI-TENDER", scan_active_tenders, True),
-        ]
-
-    elif country == "RU":
-        collectors = [
-            ("GosPlan", scan_gosplan, False),
-            ("TenderGuru", scan_tenderguru, False),
         ]
 
     else:
@@ -272,29 +261,19 @@ def scan_country_keyboard():
         inline_keyboard=[
             [
                 InlineKeyboardButton(
-                    text="🇧🇾 Искать в Беларуси",
+                    text="???? ????? ? ???????",
                     callback_data="tenders:scan_by",
                 ),
             ],
             [
                 InlineKeyboardButton(
-                    text="🇷🇺 Искать в России",
-                    callback_data="tenders:scan_ru",
-                ),
-            ],
-            [
-                InlineKeyboardButton(
-                    text="⬅️ Назад",
+                    text="?? ????",
                     callback_data="tenders:menu",
                 ),
             ],
         ]
     )
 
-
-# ============================================================
-# ПОЛУЧЕНИЕ НАЙДЕННЫХ ЗАКУПОК
-# ============================================================
 
 @sync_to_async(thread_sensitive=True)
 def get_tenders_page(country, status, page):
@@ -303,7 +282,7 @@ def get_tenders_page(country, status, page):
         "region",
     ).all()
 
-    if country in ("BY", "RU"):
+    if country == "BY":
         queryset = queryset.filter(region__country=country)
 
     if status in ("new", "viewed", "archived"):
@@ -535,19 +514,13 @@ def countries_keyboard():
         inline_keyboard=[
             [
                 InlineKeyboardButton(
-                    text="🇧🇾 Беларусь",
+                    text="???? ???????",
                     callback_data="regions:country:BY",
                 ),
             ],
             [
                 InlineKeyboardButton(
-                    text="🇷🇺 Россия",
-                    callback_data="regions:country:RU",
-                ),
-            ],
-            [
-                InlineKeyboardButton(
-                    text="⬅️ В меню тендеров",
+                    text="??  ???? ????????",
                     callback_data="tenders:menu",
                 ),
             ],
@@ -1147,8 +1120,8 @@ async def tenders_menu_callback(
         )
 
     # Ручной поиск только по Беларуси или только по России.
-    elif action in ("scan_by", "scan_ru"):
-        country = "BY" if action == "scan_by" else "RU"
+    elif action == "scan_by":
+        country = "BY"
         country_name = COUNTRY_NAMES[country]
 
         if MANUAL_SCAN_LOCK.locked():
@@ -2160,7 +2133,6 @@ def format_tender_details(tender):
         customer_id_label = (
             "ИНН заказчика"
             if tender.region
-            and tender.region.country == TenderRegion.COUNTRY_RUSSIA
             else "УНП заказчика"
         )
         lines.append(f"{customer_id_label}: {tender.customer_unp}")
