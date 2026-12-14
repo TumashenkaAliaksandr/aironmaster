@@ -5,6 +5,7 @@ from django.conf import settings
 from telegram_bot.handlers.start import router as start_router
 from telegram_bot.handlers.request import router as request_router
 from telegram_bot.handlers.tenders import router as tenders_router
+from telegram_bot.middlewares.inbound_guard import InboundMessageGuard
 
 
 async def start_bot():
@@ -21,6 +22,8 @@ async def start_bot():
     bot = Bot(token=settings.TELEGRAM_BOT_TOKEN)
 
     dp = Dispatcher(storage=MemoryStorage())
+
+    dp.message.outer_middleware(InboundMessageGuard())
 
     # Обработчик заявок — сохраняем существующий функционал.
     dp.include_router(request_router)
